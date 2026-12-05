@@ -39,3 +39,8 @@ python3 -m http.server 8000
 ## 注意
 
 この版はローカル確認用です。Supabaseの実アカウントを使った登録・メール認証・画像保存の一連のE2Eテストは、公開環境またはRedirect URLを追加したローカル環境で実施してください。
+
+
+## 画像アップロード上限（公開前に設定）
+
+プロフィール画像・ロゴ作品は、画面側でJPG / PNG / WebP・1点1MB以内に制限しています。Supabase側でも同じ制限を有効にしてください。Supabase Dashboard の Storage → Buckets → `designer-assets` → Edit bucket で、File size limit を `1 MB` に設定し、Allowed MIME types を `image/jpeg`, `image/png`, `image/webp` にしてください。Supabaseはバケット単位のファイルサイズ・MIME制限をサポートしています（https://supabase.com/docs/guides/storage/buckets/creating-buckets）。
