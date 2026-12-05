@@ -1,42 +1,41 @@
-# ロゴデザイナーのいるところ（実装一式）
+# ロゴデザイナーのいるところ（ローカル確認版）
 
-## 含まれる機能
-- 公開トップページ、デザイナー一覧、キーワード検索、スタイル絞り込み
-- デザイナープロフィールとロゴ作品ギャラリー
-- メールアドレス・パスワードによる新規登録／ログイン
-- メール認証リンクの戻り先をGitHub Pagesに固定し、認証完了後にマイページへ自動遷移
-- プロフィール編集、プロフィール画像・複数ロゴ画像のアップロード／削除
-- 主連絡先（Instagram／X／メール／自由リンク）への連絡ボタン
-- 初回プロフィール保存時にロゴ画像が1点以上あれば公開
-- Supabase Row Level Security と Storage ポリシー
+## ローカルで画面を確認する
 
-## ファイル
-- `index.html`：画面の入口
-- `assets/style.css`：デザイン
-- `assets/app.js`：画面・動作
-- `assets/logo.svg`：提供された正式ロゴ
-- `assets/config.js`：今回のSupabase接続設定（Publishable key）
-- `assets/config.example.js`：Supabase接続設定のひな形
-- `supabase-schema.sql`：DB・権限設定
+1. ZIPを解凍します。
+2. Macの「ターミナル」を開き、解凍したフォルダ `irutokoro_build` に移動します。
+3. 次を実行します。
 
-## Supabaseの初期設定（実際の接続時）
-1. 「いるところ」専用のSupabaseプロジェクトをFreeで作成。
-2. SQL Editorで `supabase-schema.sql` の内容を実行。
-3. Storageで `designer-assets` という名前のPublic bucketを作成。
-4. SQL内のStorageポリシーも実行済みであることを確認。
-5. `assets/config.js` には今回確認したProject URLとPublishable keyを設定済みです。Publishable keyはブラウザ利用を前提とした公開用キーです。Secret key（`sb_secret_`）は絶対にブラウザへ置かないでください。
-6. `index.html` と `assets` をホスティング先へ配置。
+```bash
+python3 -m http.server 8000
+```
 
-## 現在の設定
-- Supabase接続先とPublishable keyは `assets/config.js` に設定済みです。
-- メール認証後の戻り先は `https://keidessert.github.io/irutokoro/` に設定しています。SupabaseのAuthentication > URL ConfigurationでもSite URLとRedirect URLを同じURLにしてください。
-- `designer-assets` はPublic bucketを使用します。
+4. ブラウザで `http://localhost:8000/` を開きます。
+5. 終了するときはターミナルで `Control + C` を押します。
 
-## 公開前・更新後の確認
-- GitHub Pagesへアップロード後、登録→メール認証→マイページ→プロフィール入力→ロゴ画像登録→公開プロフィール表示を一通りテストしてください。
-- 以前に発行した認証メールは古いlocalhost宛てのリンクを含む場合があります。修正ファイル公開後に新しく登録・認証メールを発行してください。
-- メール認証を有効にしている場合、登録者は確認メールのリンクを開きます。認証が完了するとマイページへ移動します。
-- 初回登録後、プロフィールを保存しロゴ画像を1点以上登録すると公開されます。
-- 運営者向けの非表示管理画面は未実装です。現段階ではSupabase管理画面から `is_public` を false に変更して非表示にできます。
-- 画像はPublic bucketに保存されるため、アップロードした画像URLは公開されます。
-- 本番公開前に、実際のSupabaseプロジェクトで登録・ログイン・画像保存・他人のデータへアクセスできないことをテストしてください。
+※ `file://` で index.html を直接開くのではなく、上記のローカルサーバー経由で確認してください。Supabase認証の実動作は、Supabase側のRedirect URLsに `http://localhost:8000/**` を追加しない限りローカルでは完了しません。画面確認だけならその設定は不要です。
+
+## Supabase接続
+
+`assets/config.js` にProject URLとPublishable Keyを設定済みです。Publishable Keyはブラウザ公開用です。`sb_secret_` で始まるSecret keyやDBパスワードは絶対に配置しないでください。
+
+## 現在の機能
+
+- トップページ、公開デザイナー一覧、スタイル絞り込み・検索
+- 新規登録、ログイン、ログアウト
+- メール確認後のコールバック処理とマイページ誘導
+- 初回マイページ表示時のプロフィール行作成
+- プロフィール編集、プロフィール画像、ロゴ作品の複数登録・削除
+- 必須項目とロゴ作品1点を満たした状態でプロフィール公開
+- ログイン状態に応じたヘッダー・トップページCTAの切り替え
+
+## Supabase側の前提
+
+- `designers` と `logo_works` テーブル、およびRLSポリシーが作成済みであること
+- Public bucket `designer-assets` が存在すること
+- `assets/config.js` の接続先が対象Supabaseプロジェクトであること
+- Supabase AuthenticationのSite URLが公開サイトURL、Redirect URLsに公開サイトURLが登録されていること
+
+## 注意
+
+この版はローカル確認用です。Supabaseの実アカウントを使った登録・メール認証・画像保存の一連のE2Eテストは、公開環境またはRedirect URLを追加したローカル環境で実施してください。
