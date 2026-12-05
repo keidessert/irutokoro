@@ -91,3 +91,34 @@
 .profile-work{margin:0;min-width:0;min-height:260px;padding:22px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
 .profile-work img{display:block;width:100%;height:100%;max-height:440px;object-fit:contain}
 @media(max-width:700px){.profile-head{grid-template-columns:1fr;gap:15px;padding:28px 0}.profile-avatar-wrap,.profile-avatar{width:76px;height:76px}.profile-summary h1{font-size:27px}.profile-portfolio{padding-top:30px}.profile-work-gallery{grid-template-columns:1fr;gap:12px}.profile-work{min-height:210px;padding:14px}.profile-work img{max-height:360px}}
+
+/* Desktop portfolio and work management grids: four columns */
+.work-gallery,.profile-work-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.work-gallery,.profile-work-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.work-gallery,.profile-work-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* v10 usability: keep profile save controls visible while managing many works */
+.dashboard-action-bar{
+  position:fixed;
+  z-index:50;
+  left:0;
+  right:0;
+  bottom:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin:0;
+  padding:14px 24px calc(14px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.97);
+  border-top:1px solid #e5e5e5;
+  box-shadow:0 -5px 18px rgba(0,0,0,.06);
+  backdrop-filter:blur(8px);
+}
+#profile-form{padding-bottom:94px}
+.dashboard-action-bar .button{min-width:170px}
+/* Client-facing designer directory: four cards across on desktop */
+.designer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.designer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.designer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dashboard-action-bar{padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:8px}.dashboard-action-bar .button{min-width:0;flex:1}}
