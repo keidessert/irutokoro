@@ -139,3 +139,48 @@
 .pending-work-tile button{position:absolute;left:6px;bottom:6px;background:#fff;border-color:#ddd;padding:6px 9px;font-size:10px}
 .pending-work-tile img{object-fit:contain;background:#fff}
 #existing-works .work-tile img{object-fit:contain;background:#fff}
+
+/* v16 accessibility pass: readable type sizes and unmistakable upload alerts */
+body{font-size:16px}
+.nav-links{font-size:14px}
+.button{font-size:14px}
+.button.small{font-size:13px}
+.eyebrow{font-size:13px}
+.sample small,.hero-logo-card small{font-size:12px}
+.more,.featured-logo span{font-size:14px}
+.featured-empty,.empty{font-size:15px}
+.card-info p{font-size:14px}
+.tag{font-size:13px}
+.filter{font-size:13px}
+.form-field label,.label{font-size:14px}
+.required{font-size:12px}
+.hint{font-size:14px;color:#444;line-height:1.8}
+.page-title p{font-size:15px;color:#444}
+.notice{font-size:14px;line-height:1.85}
+.status{font-size:15px;line-height:1.8;font-weight:600}
+.site-footer{font-size:13px}
+.profile-breadcrumb{font-size:13px}
+.profile-demographic{font-size:13px}
+.profile-social-link{font-size:14px}
+.designer-notes li{font-size:14px}
+.upload-feedback{display:block;min-height:0;margin-top:12px;padding:0}
+.upload-feedback.error,.hint.error{
+  color:#B00020 !important;
+  background:#FFF0F1;
+  border:2px solid #D71920;
+  border-radius:6px;
+  padding:12px 14px;
+  font-size:16px !important;
+  line-height:1.7;
+  font-weight:800;
+}
+.upload-feedback.error::before,.hint.error::before{content:'⚠ '}
+@media(max-width:620px){
+  .nav-links{font-size:13px}
+  .button{font-size:13px}
+  .hero .lead{font-size:15px}
+  .card-info p{font-size:13px}
+  .hint{font-size:14px}
+  .status{font-size:15px}
+  .designer-notes li{font-size:14px}
+}
