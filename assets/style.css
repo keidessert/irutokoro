@@ -131,3 +131,11 @@
 .designer-notes li strong{font-weight:700}
 .designer-notes li span{color:#555}
 @media(max-width:620px){.designer-notes{margin-top:25px;padding-top:20px}.designer-notes ul{grid-template-columns:1fr;gap:12px}.designer-notes li{font-size:12px}}
+
+/* v13: portfolio ordering and accumulated multi-file selection */
+.pending-work-gallery{margin-top:12px}
+.work-tile[draggable="true"],.pending-work-tile{cursor:grab;position:relative;touch-action:pan-y}
+.work-tile.is-dragging{opacity:.4}
+.pending-work-tile button{position:absolute;left:6px;bottom:6px;background:#fff;border-color:#ddd;padding:6px 9px;font-size:10px}
+.pending-work-tile img{object-fit:contain;background:#fff}
+#existing-works .work-tile img{object-fit:contain;background:#fff}
