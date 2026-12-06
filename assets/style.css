@@ -207,3 +207,12 @@ body{font-size:16px}
 .amazon-pick.compact{margin:26px 0 0;padding:20px 22px}
 .amazon-pick.compact h2{font-size:17px}
 @media(max-width:620px){.amazon-pick{align-items:flex-start;flex-direction:column;gap:14px;padding:18px}.amazon-pick h2{font-size:17px}.amazon-pick p{font-size:13px}.amazon-pick-link{align-self:flex-start}.amazon-pick.compact{padding:17px;margin-top:22px}}
+
+/* Homepage guidance for people looking to commission a logo */
+.hero-for-clients{max-width:520px;margin-top:18px;padding-left:14px;border-left:2px solid var(--pink)}.hero-for-clients strong{display:block;font-size:14px;line-height:1.6;font-weight:800}.hero-for-clients p{margin:5px 0 0;font-size:12px;line-height:1.85;color:#666}.hero-actions{margin-top:22px}
+@media(max-width:620px){.hero-for-clients{margin-top:14px;padding-left:11px}.hero-for-clients strong{font-size:13px}.hero-for-clients p{font-size:11px;line-height:1.8}.hero-actions{margin-top:18px}}
+
+/* Homepage hero rhythm: bring the lead closer to the dashed divider and open space below it. */
+.hero .lead{margin-top:0;margin-bottom:48px}
+.hero-for-clients{margin-top:0}
+@media(max-width:620px){.hero .lead{margin-bottom:34px}.hero-for-clients{margin-top:0}}
