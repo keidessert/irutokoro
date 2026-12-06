@@ -195,3 +195,15 @@ body{font-size:16px}
 @media(max-width:620px){.nav-links{gap:6px}.nav-links .auth-login,.nav-links .auth-register{display:inline-flex!important;padding:8px 9px;font-size:10px;white-space:nowrap}.brand img{width:140px}}
 
 .save-confirmation{margin:0 0 22px;padding:12px 16px;border-left:4px solid #E50051;background:#fff2f6;color:#222;font-size:15px;font-weight:700;}
+
+/* Amazon Associates selections: restrained editorial placements, not intrusive banners. */
+.amazon-pick{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:28px;margin:8px 0;padding:24px 28px;border:1px solid var(--line);border-left:4px solid var(--pink);background:#fafafa;border-radius:10px;min-width:0}
+.amazon-pick-copy{min-width:0}
+.amazon-pick .eyebrow{margin-bottom:7px;color:var(--pink);font-weight:800}
+.amazon-pick h2{font-size:19px;line-height:1.45;margin:0 0 7px}
+.amazon-pick p{font-size:13px;line-height:1.75;color:#444;margin:0 0 7px}
+.amazon-pick small{display:block;font-size:11px;line-height:1.6;color:#555}
+.amazon-pick-link{flex:0 0 auto;white-space:nowrap}
+.amazon-pick.compact{margin:26px 0 0;padding:20px 22px}
+.amazon-pick.compact h2{font-size:17px}
+@media(max-width:620px){.amazon-pick{align-items:flex-start;flex-direction:column;gap:14px;padding:18px}.amazon-pick h2{font-size:17px}.amazon-pick p{font-size:13px}.amazon-pick-link{align-self:flex-start}.amazon-pick.compact{padding:17px;margin-top:22px}}
