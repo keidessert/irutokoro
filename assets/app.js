@@ -30,15 +30,36 @@ function logoCard(d){const img=d.logos?.[0]?.url||d.avatar_url;return `<a class=
 async function getSession(){if(!db)return null;const {data}=await db.auth.getSession();return data.session;}
 async function getPublicDesigners(){if(!db)return demo;const {data,error}=await db.from('designers').select('id,designer_name,bio,specialties,avatar_path,gender,age_range,instagram_url,x_url,custom_link_label,custom_link_url,primary_contact_type,primary_contact_value,created_at,logo_works(id,image_path,sort_order)').eq('is_public',true).order('created_at',{ascending:false});if(error){console.error(error);return [];}return (data||[]).map(d=>({...d,avatar_url:d.avatar_path?publicUrl(d.avatar_path):null,logos:(d.logo_works||[]).sort((a,b)=>a.sort_order-b.sort_order).map(w=>({...w,url:publicUrl(w.image_path)}))}));}
 function publicUrl(path){return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;}
+// PICK UP対象者はプロフィールURLで指定。URLのidを使って順番どおりに表示します。
+const PICKUP_PC_URLS = [
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=f136c493-d931-4216-8b87-11d4e112f015',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=f78f70a4-bdf3-42a7-b190-a9fe0583de5e',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=0acad2e9-739f-4d32-b2d0-720f50e4eacd',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=fc7bbaf1-8f8e-4925-81b9-ac6a6ae91f54',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=f77acf8e-0d57-4cee-850d-878d093e451b'
+];
+const PICKUP_MOBILE_URLS = [
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=f136c493-d931-4216-8b87-11d4e112f015',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=f78f70a4-bdf3-42a7-b190-a9fe0583de5e',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=0acad2e9-739f-4d32-b2d0-720f50e4eacd',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=fc7bbaf1-8f8e-4925-81b9-ac6a6ae91f54'
+];
+function pickupMarkup(urls, designers){
+  const byId=new Map(designers.map(d=>[String(d.id),d]));
+  const items=urls.map(profileUrl=>{
+    try{return byId.get(new URL(profileUrl).searchParams.get('id'));}catch{return null;}
+  }).filter(d=>d && d.logos && d.logos[0]);
+  return items.length?items.map(d=>`<a class="featured-logo" href="${url('profile',`&id=${encodeURIComponent(d.id)}`)}"><img src="${esc(d.logos[0].url)}" alt="${esc(d.designer_name)}のロゴ作品"><span>${esc(d.designer_name)}</span></a>`).join(''):`<div class="featured-empty">ロゴ作品が登録されると、ここに表示されます。</div>`;
+}
 async function home(){
 const user=await getSession();const designers=await getPublicDesigners();
-const visibleWorks=designers.flatMap(d=>(d.logos||[]).slice(0,1).map(w=>({designer:d,work:w}))).slice(0,5);
-const featured=visibleWorks.length?visibleWorks.map(({designer:d,work:w})=>`<a class="featured-logo" href="${url('profile',`&id=${encodeURIComponent(d.id)}`)}"><img src="${esc(w.url)}" alt="${esc(d.designer_name)}のロゴ作品"><span>${esc(d.designer_name)}</span></a>`).join(''):`<div class="featured-empty">ロゴ作品が登録されると、ここに表示されます。</div>`;
+const featuredPC=pickupMarkup(PICKUP_PC_URLS,designers);
+const featuredMobile=pickupMarkup(PICKUP_MOBILE_URLS,designers);
 const cards=designers.length?designers.map(logoCard).join(''):`<div class="empty">公開中のデザイナーはまだいません。作品が登録されると、ここに並びます。</div>`;
 const cardsWithPick=designers.length?[...designers.slice(0,4).map(logoCard),amazonCard('tools'),...designers.slice(4).map(logoCard)].join(''):cards+amazonCard('tools');
 shell(`<main>
 <section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">LOGO DESIGNER HUB</div><h1>あ、見つけた！<br>あなただけの<br><span class="accent">ロゴデザイナー</span></h1><p class="lead">あなたの想いにぴったりなロゴをつくるデザイナーと出会える。</p><div class="hero-for-clients"><strong>好きなデザインから、デザイナーを選ぼう。</strong><p>気になるロゴや好きなテイストを見つけたら、そのデザインをつくったデザイナーのプロフィールをチェックしてみてください。「この人にお願いしたい」と思えるデザイナーに出会えたら、ぜひ気軽に連絡してみましょう。</p></div><div class="hero-actions"><a class="button primary hero-cta" href="#works"><span class="cta-icon">⌕</span>ロゴ作品から探す <b>›</b></a><a class="button hero-secondary" href="#designers">デザイナーを探す <b>›</b></a></div></div><div class="hero-visual"><img src="assets/hero-visual.jpg" alt="ロゴデザインのイメージ" /></div></div></section>
-<section class="wrap section featured-section"><div class="section-head"><div><div class="eyebrow">PICK UP</div><h2>ロゴから、出会う。</h2></div><a class="more" href="#works">作品をもっと見る　›</a></div><div class="featured-strip">${featured}</div></section>
+<section class="wrap section featured-section"><div class="section-head"><div><div class="eyebrow">PICK UP</div><h2>ロゴから、出会う。</h2></div><a class="more" href="#works">作品をもっと見る　›</a></div><div class="featured-strip featured-strip-desktop">${featuredPC}</div><div class="featured-strip featured-strip-mobile">${featuredMobile}</div></section>
 <section class="wrap section" id="works"><div class="section-head"><div><div class="eyebrow">LOGO PORTFOLIO</div><h2>ロゴデザイナーの作品を探す</h2></div></div><div class="filters" id="filters"><button class="filter active" data-style="">すべて</button>${styles.map(s=>`<button class="filter" data-style="${s}">${s}</button>`).join('')}</div><div class="search-row"><input id="search" placeholder="デザイナー名・得意なスタイルで検索"></div><div class="designer-grid" id="designer-grid">${cardsWithPick}</div></section>
 <section class="wrap section about-section" id="about"><div><div class="eyebrow">ABOUT IRUTOKORO</div><h2>デザイナーのいるところ</h2><p class="lead">気になるロゴから、そのデザインを手がけたデザイナーへ。<br>依頼者が自分に合ったロゴデザイナーを見つけるためのポートフォリオサービスです。</p><div class="designer-notes"><h3>デザイナーの方へ</h3><ul><li><strong>ロゴデザインに特化したサービスです。</strong><span>ロゴデザインを中心に掲載してください。</span></li><li><strong>掲載作品は自分が制作したものに限ります。</strong><span>他人の作品や無断転載した画像は掲載できません。</span></li><li><strong>プロフィールと連絡先は最新の状態にしてください。</strong><span>依頼希望者から連絡が届く可能性があります。</span></li><li><strong>契約・支払いについて</strong><span>このサイトは依頼者がデザイナーを見つける場であり、契約や支払いを仲介するサービスではありません。</span></li></ul></div>${amazonCard('books',true)}</div></section>
 <section class="wrap section designer-cta"><div class="cta-copy"><div class="eyebrow">FOR DESIGNERS</div><h2>${user?'プロフィールを整えて、作品を公開しましょう。':'あなたのロゴを、必要としている人へ。'}</h2><p>${user?'マイページからプロフィールやロゴ作品を編集できます。':'作品を登録して、あなたを見つけてもらいましょう。'}</p></div><a class="button primary" href="${user?url('dashboard'):url('register')}">${user?'マイページを開く':'デザイナーとして登録する'}　→</a></section>
