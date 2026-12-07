@@ -216,3 +216,10 @@ body{font-size:16px}
 .hero .lead{margin-top:0;margin-bottom:48px}
 .hero-for-clients{margin-top:0}
 @media(max-width:620px){.hero .lead{margin-bottom:34px}.hero-for-clients{margin-top:0}}
+
+/* Account deletion: clearly separated from ordinary profile editing. */
+.account-delete-panel{border-color:#e7b7c5;margin-top:30px;margin-bottom:110px}
+.account-delete-panel h2{margin-bottom:8px}
+.account-delete-button{border-color:#c9003f;color:#c9003f}
+.account-delete-button:hover:not(:disabled){background:#c9003f;border-color:#c9003f;color:#fff}
+.account-delete-panel .status{color:#c9003f}

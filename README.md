@@ -44,3 +44,25 @@ python3 -m http.server 8000
 ## 画像アップロード上限（公開前に設定）
 
 プロフィール画像・ロゴ作品は、画面側でJPG / PNG / WebP・1点1MB以内に制限しています。Supabase側でも同じ制限を有効にしてください。Supabase Dashboard の Storage → Buckets → `designer-assets` → Edit bucket で、File size limit を `1 MB` に設定し、Allowed MIME types を `image/jpeg`, `image/png`, `image/webp` にしてください。Supabaseはバケット単位のファイルサイズ・MIME制限をサポートしています（https://supabase.com/docs/guides/storage/buckets/creating-buckets）。
+
+## アカウント削除機能（v02）
+
+退会処理はSupabase Edge Function `delete-account` を使用します。ブラウザにService Role Keyを置かず、ログイン中の本人確認後にサーバー側でAuthアカウントを削除します。`designers` と `logo_works` は `supabase-schema.sql` の外部キー制約（`on delete cascade`）により連動して削除され、Storage内のユーザーUUIDフォルダも後処理で削除します。
+
+### Edge Functionのデプロイ
+
+Supabase CLIでプロジェクトにログインした状態で、ZIPを解凍したプロジェクトフォルダから実行してください。
+
+```bash
+supabase functions deploy delete-account --project-ref whxmgbwmthfwfoazmlsf
+```
+
+Edge FunctionにはSupabase側の `SUPABASE_URL`、`SUPABASE_ANON_KEY`、`SUPABASE_SERVICE_ROLE_KEY` 環境変数が必要です。これらのサーバー環境変数はブラウザ用 `assets/config.js` に絶対に記載しないでください。
+
+### 削除時の動作
+
+- マイページ下部の「アカウントを削除する」から実行します。
+- 確認ダイアログに加え、入力欄に「削除」と入力する二段階確認があります。
+- Authアカウント削除に成功すると、プロフィールとロゴ作品データは外部キー制約で削除されます。
+- StorageのユーザーUUIDフォルダ内にある画像も削除します。画像の後処理だけ失敗した場合は、アカウント削除自体は完了し、画面に管理者への連絡を促します。
+- Edge Functionをデプロイするまでは、画面の削除ボタンから退会処理は完了しません。
