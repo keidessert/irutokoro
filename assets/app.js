@@ -92,10 +92,10 @@ shell(`<main>
 </main>`,user);
 const grid=document.getElementById('designer-grid');let active='';const search=document.getElementById('search');function filter(){const q=search.value.trim().toLowerCase();const found=designers.filter(d=>(!active||(d.specialties||[]).includes(active))&&(!q||`${d.designer_name} ${d.bio} ${(d.specialties||[]).join(' ')}`.toLowerCase().includes(q)));grid.innerHTML=found.length?[...found.slice(0,4).map(logoCard),amazonCard('tools'),...found.slice(4).map(logoCard)].join(''):`<div class="empty">該当するデザイナーはいません。</div>`+amazonCard('tools');}document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-style]');if(!b)return;active=b.dataset.style;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));filter();});search.addEventListener('input',filter);
 }
-async function profile(){
+async function profile(session=null){
  const ds=await getPublicDesigners();
  const d=ds.find(x=>x.id===id);
- if(!d){shell(`<main class="wrap section"><div class="empty">デザイナーが見つかりません。</div><a class="button" href="index.html">トップへ戻る</a></main>`);return;}
+ if(!d){shell(`<main class="wrap section"><div class="empty">デザイナーが見つかりません。</div><a class="button" href="index.html">トップへ戻る</a></main>`,session?.user||null);return;}
  const works=d.logos||[];
  const contactType=d.primary_contact_type||'instagram';
  const contactValue=d.primary_contact_value||(contactType==='instagram'?d.instagram_url:contactType==='x'?d.x_url:contactType==='custom'?d.custom_link_url:'')||'';
@@ -128,7 +128,7 @@ async function profile(){
    ${works.length?`<div class="profile-work-gallery">${works.map((w,i)=>`<figure class="profile-work"><img src="${esc(w.url)}" alt="${esc(d.designer_name)}のロゴ作品 ${i+1}" loading="lazy"></figure>`).join('')}</div>`:`<div class="empty">ロゴ作品はまだ登録されていません。</div>`}
   </section>
   ${amazonCard('daily')}
- </main>`);
+ </main>`,session?.user||null);
 }
 function authForm(mode){const register=mode==='register';shell(`<main class="wrap"><section class="page-title"><div class="eyebrow">${register?'JOIN THE HUB':'WELCOME BACK'}</div><h1>${register?'デザイナー登録':'ログイン'}</h1><p>${register?'メールアドレスとパスワードを登録して、プロフィールを作成します。':'登録済みのメールアドレスでログインしてください。'}</p></section><section class="panel"><form id="auth-form">${register?`<div class="form-field"><label>デザイナー名<span class="required">必須</span></label><input name="designer_name" required maxlength="60" placeholder="例：Kei Design"></div>`:''}<div class="form-field"><label>メールアドレス<span class="required">必須</span></label><input type="email" name="email" required autocomplete="email"></div><div class="form-field"><label>パスワード<span class="required">必須</span></label><input type="password" name="password" required minlength="8" autocomplete="${register?'new-password':'current-password'}"><p class="hint">8文字以上</p></div><div class="status" id="status"></div><button class="button primary" type="submit">${register?'登録して次へ':'ログイン'}</button></form><p class="hint">${register?`すでに登録済みの方は<a class="text-link" href="${url('login')}">ログイン</a>`:`アカウントがない方は<a class="text-link" href="${url('register')}">新規登録</a>`}</p></section></main>`);document.getElementById('auth-form').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),status=document.getElementById('status');if(!db){status.textContent='Supabaseの接続設定がまだありません。READMEの初期設定を行ってください。';return;}status.textContent='処理しています…';const email=f.get('email'),password=f.get('password');if(register){const {data,error}=await db.auth.signUp({email,password,options:{data:{designer_name:f.get('designer_name')},emailRedirectTo:SITE_URL}});if(error){status.textContent=error.message;return;}if(data.session){await ensureProfile(f.get('designer_name'));location.href=url('dashboard');}else{status.textContent='確認メールを送信しました。メール内のリンクで認証後、ログインしてください。';}}else{const {error}=await db.auth.signInWithPassword({email,password});if(error){status.textContent=error.message;return;}location.href=url(String(email).toLowerCase()===ADMIN_EMAIL?'admin':'dashboard');}});}
 async function ensureProfile(name){const {data:{user}}=await db.auth.getUser();if(!user)return null;const {data:existing,error:readError}=await db.from('designers').select('id').eq('id',user.id).maybeSingle();if(readError)throw readError;if(existing)return existing;const {data,error}=await db.from('designers').insert({id:user.id,designer_name:name||user.user_metadata?.designer_name||'デザイナー',bio:'',specialties:[],primary_contact_type:'instagram',primary_contact_value:'',is_public:false}).select('id').single();if(error)throw error;return data;}
@@ -164,7 +164,7 @@ function ext(name){const e=(name.split('.').pop()||'jpg').toLowerCase().replace(
     shell(`<main class="wrap section"><div class="panel"><h2>メール認証を完了できませんでした</h2><p class="hint">${esc(reason || '認証リンクの有効期限が切れている可能性があります。')}</p><a class="button primary" href="${url('login')}">ログイン画面へ</a></div></main>`);return;
   }
   if(page==='home')return home();
-  if(page==='profile')return profile();
+  if(page==='profile')return profile(session);
   if(page==='register'||page==='login'){
     if(session){location.replace(url('dashboard'));return;}
     return authForm(page);
