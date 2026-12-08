@@ -17,7 +17,7 @@ const demo = [
 ];
 function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function url(pageName,extra=''){return `?page=${pageName}${extra}`;}
-function header(user=null){return `<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="ロゴデザイナーのいるところ"></a><nav class="nav-links"><a href="index.html#works">ロゴ作品を見る</a><a href="index.html#designers">デザイナーを探す</a><a href="index.html#about">いるところとは</a>${user?`<a class="button small" href="${url('dashboard')}">マイページ</a>`:`<a class="button small auth-login" href="${url('login')}">ログイン</a><a class="button primary small auth-register" href="${url('register')}">新規登録</a>`}</nav></div></header>`;}
+function header(user=null){return `<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="ロゴデザイナーのいるところ"></a><nav class="nav-links"><a href="index.html#works">ロゴ作品を見る</a><a href="index.html#designers">デザイナーを探す</a><a href="index.html#about">いるところとは</a><a class="faq-link" href="${url('faq')}">よくある質問</a>${user?`<a class="button small" href="${url('dashboard')}">マイページ</a>`:`<a class="button small auth-login" href="${url('login')}">ログイン</a><a class="button primary small auth-register" href="${url('register')}">新規登録</a>`}</nav></div></header>`;}
 function footer(){return `<footer class="site-footer"><div class="wrap footer-inner"><strong>ロゴデザイナーの<em>いるところ</em></strong><span><a href="${url('faq')}">よくある質問</a>　｜　Logo Designer Hub　© 2026</span></div></footer>`;}
 const AMAZON_LISTS = {
   tools: {title:'デザイナーの仕事道具・PC周辺機器', description:'ロゴデザインやデザイン制作の仕事に役立つPC周辺機器や、作業環境を快適にするアイテムを集めました。', url:'https://amzn.to/4CBB2NU'},
