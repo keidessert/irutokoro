@@ -42,3 +42,6 @@ drop policy if exists "Service admin can view all designers" on public.designers
 create policy "Service admin can view all designers"
 on public.designers for select to authenticated
 using (lower(coalesce(auth.jwt() ->> 'email', '')) = 'dolphin15ks@gmail.com');
+grant select, insert, update
+on table public.designer_promo_consents
+to authenticated;
