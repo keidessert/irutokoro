@@ -69,7 +69,7 @@ Edge FunctionにはSupabase側の `SUPABASE_URL`、`SUPABASE_ANON_KEY`、`SUPABA
 
 ## 公式SNS・広報での紹介許諾管理（v09）
 
-`supabase-consent-admin.sql` をSupabase SQL Editorで実行してください。デザイナーはマイページから公式SNS・広報での紹介を任意で許可／撤回できます。許諾状態・許諾日時はプロフィールとは別テーブルに保存され、公開プロフィールには表示されません。
+`supabase-consent-admin.sql` をSupabase SQL Editorで実行してください。デザイナーはマイページから公式SNS・広報での紹介を「許可する」「許可しない」のいずれかを必ず選択して保存できます。保存後もマイページから変更できます。許諾状態・許諾日時はプロフィールとは別テーブルに保存され、公開プロフィールには表示されません。
 
 運営者管理画面は `?page=admin` で開きます。運営者としてログインするメールアドレスは `dolphin15ks@gmail.com` に設定しています。画面側の表示制御に加え、Supabase RLSでもこのメールアドレスの認証済みユーザーだけに全登録者・全許諾情報の閲覧を許可します。運営者アカウントがSupabase Authに存在し、ログインできることが前提です。
 
