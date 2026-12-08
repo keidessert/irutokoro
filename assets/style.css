@@ -223,3 +223,20 @@ body{font-size:16px}
 .account-delete-button{border-color:#c9003f;color:#c9003f}
 .account-delete-button:hover:not(:disabled){background:#c9003f;border-color:#c9003f;color:#fff}
 .account-delete-panel .status{color:#c9003f}
+
+
+/* FAQ page */
+.faq-page{max-width:900px;padding-bottom:90px}
+.faq-page .page-title{margin-bottom:42px}
+.faq-group{margin:0 0 38px}
+.faq-group h2{font-size:21px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.faq-list{display:grid;gap:10px}
+.faq-item{border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 18px}
+.faq-item summary{position:relative;cursor:pointer;list-style:none;padding:17px 32px 17px 0;font-weight:700;line-height:1.65}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'＋';position:absolute;right:0;top:17px;color:var(--pink);font-size:18px}
+.faq-item[open] summary::after{content:'－'}
+.faq-item p{margin:0;padding:0 0 18px;color:#555;font-size:14px;line-height:1.9}
+.faq-back{margin-top:46px}
+.site-footer .footer-inner span a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.faq-page{padding-bottom:60px}.faq-page .page-title{margin-bottom:30px}.faq-group h2{font-size:18px}.faq-item{padding:0 14px}.faq-item summary{font-size:14px}.faq-item p{font-size:13px}}

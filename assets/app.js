@@ -18,7 +18,7 @@ const demo = [
 function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function url(pageName,extra=''){return `?page=${pageName}${extra}`;}
 function header(user=null){return `<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="ロゴデザイナーのいるところ"></a><nav class="nav-links"><a href="index.html#works">ロゴ作品を見る</a><a href="index.html#designers">デザイナーを探す</a><a href="index.html#about">いるところとは</a>${user?`<a class="button small" href="${url('dashboard')}">マイページ</a>`:`<a class="button small auth-login" href="${url('login')}">ログイン</a><a class="button primary small auth-register" href="${url('register')}">新規登録</a>`}</nav></div></header>`;}
-function footer(){return `<footer class="site-footer"><div class="wrap footer-inner"><strong>ロゴデザイナーの<em>いるところ</em></strong><span>Logo Designer Hub　© 2026</span></div></footer>`;}
+function footer(){return `<footer class="site-footer"><div class="wrap footer-inner"><strong>ロゴデザイナーの<em>いるところ</em></strong><span><a href="${url('faq')}">よくある質問</a>　｜　Logo Designer Hub　© 2026</span></div></footer>`;}
 const AMAZON_LISTS = {
   tools: {title:'デザイナーの仕事道具・PC周辺機器', description:'ロゴデザインやデザイン制作の仕事に役立つPC周辺機器や、作業環境を快適にするアイテムを集めました。', url:'https://amzn.to/4CBB2NU'},
   daily: {title:'デザイナーも生活があるから便利アイテム', description:'毎日の仕事や暮らしを快適にする、掃除用品や身だしなみ・ケア用品を集めました。デスク周りを清潔に保つアイテムから、仕事や日常で手軽に使える消耗品まで、あると便利なものを紹介します。', url:'https://amzn.to/4tQl52r'},
@@ -26,6 +26,30 @@ const AMAZON_LISTS = {
 };
 function amazonCard(kind, compact=false){const a=AMAZON_LISTS[kind];return `<section class="amazon-pick${compact?' compact':''}" aria-label="${esc(a.title)}"><div class="amazon-pick-copy"><div class="eyebrow">KEI'S SELECT</div><h2>${esc(a.title)}</h2><p>${esc(a.description)}</p><small>Amazonアソシエイトとして、適格販売により収入を得ています。</small></div><a class="button amazon-pick-link" href="${a.url}" target="_blank" rel="sponsored noopener">アイテムを見る <span aria-hidden="true">↗</span></a></section>`;}
 function shell(content,user=null){app.innerHTML=header(user)+content+footer();}
+function faqPage(){
+const groups=[
+{title:'デザイナーのいるところについて',items:[
+['「デザイナーのいるところ」はどんなサービスですか？','ロゴデザイナーのポートフォリオを集めたサービスです。気になるロゴ作品から、そのデザインを手がけたデザイナーを探すことができます。'],
+['利用するのに会員登録は必要ですか？','デザイナーを探したり、作品やプロフィールを閲覧したりするだけなら、会員登録は必要ありません。'],
+['掲載されているデザイナーに仕事を依頼できますか？','はい。気になるデザイナーのプロフィールから連絡先を確認し、直接お問い合わせいただけます。'],
+['仕事の契約や支払いも「デザイナーのいるところ」でできますか？','いいえ。「デザイナーのいるところ」はデザイナーを探すためのポートフォリオサービスです。仕事の仲介、契約、支払いなどは行っていません。依頼者とデザイナーの間で直接お話しください。']
+]},
+{title:'デザイナーの方へ',items:[
+['デザイナーとして掲載するにはどうすればいいですか？','新規登録後、マイページからプロフィールとロゴ作品を登録してください。必要な情報とロゴ作品を登録すると、プロフィールを公開できます。'],
+['掲載できる作品に決まりはありますか？','ご自身が制作したロゴ作品を掲載してください。他人の作品や、許可なく転載した画像は掲載できません。'],
+['ロゴ作品は何点まで登録できますか？','複数の作品を登録できます。公開するには最低1点のロゴ作品が必要です。'],
+['プロフィールや作品は後から変更できますか？','はい。ログイン後、マイページからプロフィール情報や作品の追加・削除、掲載順の変更ができます。'],
+['連絡先を掲載する必要はありますか？','連絡先の登録は任意です。ただし、連絡先を登録するとプロフィールに連絡ボタンが表示され、依頼希望者から直接連絡を受け取れるようになります。'],
+['退会するにはどうすればいいですか？','マイページの「アカウントを削除する」から手続きできます。退会するとプロフィール、登録作品、画像、ログインアカウントがすべて削除されます。この操作は取り消せませんのでご注意ください。']
+]},
+{title:'掲載・作品について',items:[
+['どんなデザイナーが登録できますか？','ロゴデザインを手がけているデザイナーの方にご利用いただけます。経験年数や活動形態を問わず、ご自身のロゴ作品を掲載してください。'],
+['掲載した作品の著作権はどうなりますか？','作品の著作権や利用許諾については、制作者と権利者の間で適切に管理してください。「デザイナーのいるところ」は作品の掲載場所を提供するサービスであり、著作権を取得するものではありません。']
+]}
+];
+const content=groups.map((g,i)=>`<section class="faq-group"><h2>${g.title}</h2><div class="faq-list">${g.items.map(([q,a])=>`<details class="faq-item"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`).join('');
+shell(`<main class="wrap section faq-page"><div class="page-title"><div class="eyebrow">FAQ</div><h1>デザイナーのいるところ よくある質問</h1><p>サービスの利用方法や、デザイナーの掲載についてお答えします。</p></div>${content}<p class="faq-back"><a class="button" href="index.html">トップページへ戻る</a></p></main>`);
+}
 function logoCard(d){const img=d.logos?.[0]?.url||d.avatar_url;return `<a class="designer-card" href="${url('profile',`&id=${encodeURIComponent(d.id)}`)}"><div class="card-work">${img?`<img src="${esc(img)}" alt="${esc(d.designer_name)}のロゴ作品">`:`<div class="placeholder">LOGO</div>`}</div><div class="card-info"><h3>${esc(d.designer_name)}</h3><p>${esc((d.bio||'').slice(0,68))}${(d.bio||'').length>68?'…':''}</p><div class="tag-row">${(d.specialties||[]).slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div></a>`;}
 async function getSession(){if(!db)return null;const {data}=await db.auth.getSession();return data.session;}
 async function getPublicDesigners(){if(!db)return demo;const {data,error}=await db.from('designers').select('id,designer_name,bio,specialties,avatar_path,gender,age_range,instagram_url,x_url,custom_link_label,custom_link_url,primary_contact_type,primary_contact_value,created_at,logo_works(id,image_path,sort_order)').eq('is_public',true).order('created_at',{ascending:false});if(error){console.error(error);return [];}return (data||[]).map(d=>({...d,avatar_url:d.avatar_path?publicUrl(d.avatar_path):null,logos:(d.logo_works||[]).sort((a,b)=>a.sort_order-b.sort_order).map(w=>({...w,url:publicUrl(w.image_path)}))}));}
@@ -122,6 +146,7 @@ const orderedExisting=[...existingWorksEl.querySelectorAll('[data-work]')];for(l
 const {count}=await db.from('logo_works').select('*',{count:'exact',head:true}).eq('designer_id',user.id);if(!count){status.textContent='ロゴ作品を最低1点登録してください。';return;}const {error:pubError}=await db.from('designers').update({is_public:true}).eq('id',user.id);if(pubError){status.textContent=pubError.message;return;}status.textContent='保存しました。公開プロフィールへ移動します。';location.href=url('profile',`&id=${encodeURIComponent(user.id)}&saved=1`);});}
 function ext(name){const e=(name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');return ['jpg','jpeg','png','webp','gif'].includes(e)?e:'jpg';}
 (async()=>{
+  if(page==='faq')return faqPage();
   if(!db){shell(`<main class="wrap section"><div class="empty">Supabaseに接続できません。接続設定を確認してください。</div></main>`);return;}
   // Supabaseがメール認証リンクのトークンを処理する時間を確保し、認証直後はマイページへ案内する。
   const authCallback = location.hash.includes('access_token=') || location.search.includes('code=') || location.hash.includes('error=');
