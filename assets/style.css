@@ -273,5 +273,5 @@ body{font-size:16px}
 .admin-table th,.admin-table td{padding:13px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
 .admin-table th{background:#f7f7f7;font-size:12px;white-space:nowrap}
 .consent-state.allowed{color:#14783e}
-.consent-state.not-allowed{color:#777}
+.consent-state.not-allowed{color:#777}.consent-state.unanswered{color:#b45309}
 @media(max-width:620px){.consent-choice{font-size:13px}.admin-page .panel{padding:14px}.admin-table{font-size:13px}}
