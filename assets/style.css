@@ -293,3 +293,11 @@ body{font-size:16px}
 
 /* v33: gallery drag-and-drop controls */
 .work-tile[draggable="true"],.pending-work-tile{cursor:grab;touch-action:pan-y}.work-tile.is-dragging,.work-tile.is-pointer-dragging{opacity:.45;outline:2px dashed var(--pink);outline-offset:2px}.pending-work-tile.is-dragging,.pending-work-tile.is-pointer-dragging{opacity:.45;outline:2px dashed var(--pink);outline-offset:2px}
+
+/* v34: 画像更新ボタンと既存・追加画像の一体型ギャラリー */
+#existing-works{margin-top:14px}
+#existing-works .pending-work-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;min-width:0;aspect-ratio:1.2;height:auto;overflow:hidden;background:#fafafa;border:1px solid var(--line)}
+#existing-works .pending-work-tile img{width:100%;height:100%;min-height:0;object-fit:contain;background:#fff}
+#existing-works .pending-work-tile .pending-remove{position:absolute;right:6px;bottom:6px;z-index:3;background:#fff;border-color:#c9003f;color:#c9003f;padding:5px 8px;font-size:9px}
+#existing-works .pending-work-tile .pending-file-name{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#444}
+#existing-works .work-tile[draggable="true"]{cursor:grab;touch-action:none}
