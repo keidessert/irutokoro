@@ -279,3 +279,14 @@ body{font-size:16px}
 
 /* v13: profile summary must span the row when no avatar is registered. */
 .profile-head > .profile-summary:first-child{grid-column:1 / -1;min-width:0}
+
+/* v32: restore multi-image preview and reliable work ordering controls */
+.pending-work-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;min-width:0;aspect-ratio:1.2;height:auto;overflow:hidden;background:#fafafa;border:1px solid var(--line)}
+.pending-work-tile img{width:100%;height:100%;min-height:0;object-fit:contain;background:#fff}
+.pending-file-name{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#444}
+.work-order-controls{position:absolute;right:6px;top:6px;display:flex;gap:4px;z-index:2}
+.work-order-controls button{min-width:30px;min-height:30px;padding:3px 7px;border:1px solid #bbb;border-radius:5px;background:#fff;color:#111;font-size:16px;line-height:1;cursor:pointer}
+.pending-work-tile .work-order-controls{top:auto;bottom:6px}
+.work-tile{position:relative}
+.work-tile.is-dragging{opacity:.4;outline:2px dashed #e6007e}
+#logo-upload-feedback{font-weight:600;color:#222}
