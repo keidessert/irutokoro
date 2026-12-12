@@ -149,8 +149,13 @@ async function ensureProfile(name){const {data:{user}}=await db.auth.getUser();i
 async function dashboard(){
  const session=await getSession();
  if(!session){location.href=url('login');return;}
- const {data:{user}}=await db.auth.getUser();
+ const {data:{user},error:userError}=await db.auth.getUser();
+ if(userError||!user){shell(`<main class="wrap section"><div class="panel"><h2>ログイン情報を確認できません</h2><p class="hint">一度ログアウトし、再度ログインしてください。</p><p class="hint">${esc(userError?.message||'ユーザー情報を取得できませんでした。')}</p></div></main>`);return;}
  if((user.email||'').toLowerCase()===ADMIN_EMAIL){location.href=url('admin');return;}
+ // メール認証後の初回ログインでは designers 行がまだ存在しない場合がある。
+ // マイページへの遷移前に必ず本人行を作成・確認し、非公開プロフィールでも利用開始できるようにする。
+ try{await ensureProfile(user.user_metadata?.designer_name||user.email?.split('@')[0]||'デザイナー');}
+ catch(err){shell(`<main class="wrap section"><div class="panel"><h2>プロフィールを準備できませんでした</h2><p class="hint">ログインはできていますが、プロフィール情報を作成できませんでした。</p><p class="hint">${esc(err?.message||'Supabase error')}</p><p class="hint">このエラーは運営者にお知らせください。</p></div></main>`,user);return;}
  location.replace(url('profile',`&id=${encodeURIComponent(user.id)}`));return;
  const {data:d,error}=await db.from('designers').select('id,designer_name,is_public,logo_works(id)').eq('id',user.id).maybeSingle();
  if(error){shell(`<main class="wrap section"><div class="panel"><h2>登録情報を読み込めませんでした</h2><p class="hint">${esc(error.message)}</p></div></main>`,user);return;}

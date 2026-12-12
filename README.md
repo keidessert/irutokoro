@@ -106,6 +106,12 @@ Edge FunctionにはSupabase側の `SUPABASE_URL`、`SUPABASE_ANON_KEY`、`SUPABA
 - メール送信にはSupabase Authのメール配信設定が必要です。送信制限やSMTP設定はSupabaseプロジェクト側の設定に従います。
 
 
+## v25 UMINEKO DESIGNの初回プロフィール作成対策
+
+- ログイン後のマイページ遷移前に、Authユーザーに対応する `designers` 行の存在を確認します。
+- 行がなければ `ensureProfile()` で作成し、作成に失敗した場合は原因となるSupabaseエラーを画面に表示します。
+- メール認証後にプロフィール行が未作成のままになるケースを対象にした修正です。
+
 ## v24 保存操作の一本化・未保存警告
 
 - 公式SNS・広報紹介の回答保存ボタンを廃止し、プロフィールと同じ「変更を保存」に統合しました。
