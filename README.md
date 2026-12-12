@@ -104,3 +104,12 @@ Edge FunctionにはSupabase側の `SUPABASE_URL`、`SUPABASE_ANON_KEY`、`SUPABA
 - Supabase Dashboard → Authentication → URL Configuration の Redirect URLs に、次のURLを許可してください。
   `https://keidessert.github.io/irutokoro/?page=password-reset`
 - メール送信にはSupabase Authのメール配信設定が必要です。送信制限やSMTP設定はSupabaseプロジェクト側の設定に従います。
+
+
+## v24 保存操作の一本化・未保存警告
+
+- 公式SNS・広報紹介の回答保存ボタンを廃止し、プロフィールと同じ「変更を保存」に統合しました。
+- 紹介許諾の回答はプロフィール保存時に同時に保存します。回答未選択の場合は保存前に案内します。
+- プロフィール編集画面で変更後、保存せずにブラウザの戻る・タブを閉じる等で離脱しようとした場合、ブラウザ標準の未保存警告を表示します。
+- パスワード変更は認証情報の更新なので、プロフィール保存とは独立した操作として維持しています。
+- 管理ユーザーのログアウト、v23のパスワード変更処理を引き継いでいます。
