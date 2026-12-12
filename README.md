@@ -137,7 +137,7 @@ Edge FunctionにはSupabase側の `SUPABASE_URL`、`SUPABASE_ANON_KEY`、`SUPABA
 ## v31 キャッシュ対策
 
 - `index.html` から読み込むローカルファイル（`favicon.png`、`assets/style.css`、`assets/config.js`、`assets/app.js`）に `?v=31` を付けました。
-- 次回以降、CSS・JavaScript・設定・ファビコンを更新するときは、HTML内の該当URLのバージョン番号も必ず更新してください（例：`?v=32`）。番号を変えることでブラウザは別URLとして扱い、古いファイルのキャッシュを再利用しにくくなります。
+- 次回以降、CSS・JavaScript・設定・ファビコンを更新するときは、HTML内の該当URLのバージョン番号も必ず更新してください（例：`?v=33`）。番号を変えることでブラウザは別URLとして扱い、古いファイルのキャッシュを再利用しにくくなります。
 - GitHub Pagesでは、リポジトリ内のHTMLだけでHTTPレスポンスの `Cache-Control` ヘッダーを確実に指定することはできません。HTMLのmetaタグだけでキャッシュ制御できたと誤認しないよう、今回は確実性の高いアセットURLのバージョン付けを採用しています。
 - Supabaseから取得するプロフィール等のデータは静的ファイルのキャッシュとは別です。データの再取得・保存処理は従来の実装を維持しています。
 

@@ -290,3 +290,6 @@ body{font-size:16px}
 .work-tile{position:relative}
 .work-tile.is-dragging{opacity:.4;outline:2px dashed #e6007e}
 #logo-upload-feedback{font-weight:600;color:#222}
+
+/* v33: gallery drag-and-drop controls */
+.work-tile[draggable="true"],.pending-work-tile{cursor:grab;touch-action:pan-y}.work-tile.is-dragging,.work-tile.is-pointer-dragging{opacity:.45;outline:2px dashed var(--pink);outline-offset:2px}.pending-work-tile.is-dragging,.pending-work-tile.is-pointer-dragging{opacity:.45;outline:2px dashed var(--pink);outline-offset:2px}
