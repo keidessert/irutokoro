@@ -146,3 +146,13 @@ Edge FunctionにはSupabase側の `SUPABASE_URL`、`SUPABASE_ANON_KEY`、`SUPABA
 1. CSS / JavaScript / 設定 / ファビコンを変更したら、`index.html` のURLバージョンを更新する。
 2. 参照先のファイルがZIP内に存在することを確認する。
 3. 公開後に通常ウィンドウとプライベートウィンドウの両方で更新を確認する。
+
+
+## v35 修正内容（2026-12-14）
+- 作品画像の並び順を保存するため、Supabaseの `logo_works` に本人所有レコードの UPDATE ポリシーを追加しました。
+- 既存画像の並び順更新後、更新結果が返っているか確認し、0件の場合は保存完了に進まずエラーを表示します。
+- 作品画像の容量・形式エラーは該当ファイル名を表示し、エラー表示位置まで自動スクロールします。
+- CSS・JavaScript・設定・ファビコンのキャッシュ識別子を `?v=35` に更新しました。
+
+### Supabaseで必要な作業
+GitHub Pagesへv35をアップロードする前後に、SupabaseのSQL Editorで `supabase-logo-order-update-policy.sql` の内容を一度実行してください。これにより、ログイン中の本人が自分の作品画像の `sort_order` を更新できるようになります。

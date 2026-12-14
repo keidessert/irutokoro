@@ -44,6 +44,8 @@ drop policy if exists "Owners can add own works" on public.logo_works;
 create policy "Owners can add own works" on public.logo_works for insert to authenticated with check (exists(select 1 from public.designers d where d.id=designer_id and d.id=auth.uid()));
 drop policy if exists "Owners can delete own works" on public.logo_works;
 create policy "Owners can delete own works" on public.logo_works for delete to authenticated using (exists(select 1 from public.designers d where d.id=designer_id and d.id=auth.uid()));
+drop policy if exists "Owners can update own works" on public.logo_works;
+create policy "Owners can update own works" on public.logo_works for update to authenticated using (exists(select 1 from public.designers d where d.id=designer_id and d.id=auth.uid())) with check (exists(select 1 from public.designers d where d.id=designer_id and d.id=auth.uid()));
 -- Storage: dashboardで designer-assets というPublic bucketを作成する（画像は公開表示）。
 -- bucket作成後、以下のStorageポリシーを設定。
 drop policy if exists "Public can view designer assets" on storage.objects;
