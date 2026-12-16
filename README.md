@@ -156,3 +156,11 @@ Edge FunctionにはSupabase側の `SUPABASE_URL`、`SUPABASE_ANON_KEY`、`SUPABA
 
 ### Supabaseで必要な作業
 GitHub Pagesへv35をアップロードする前後に、SupabaseのSQL Editorで `supabase-logo-order-update-policy.sql` の内容を一度実行してください。これにより、ログイン中の本人が自分の作品画像の `sort_order` を更新できるようになります。
+
+
+## v36 画像の並び替え操作を明確化（2026-12-16）
+- プロフィール更新画面のロゴ作品欄に「画像はドラッグ＆ドロップで順番を変更できます。表示したい順に並べ替えてください。」という説明を追加しました。
+- 保存済み画像・追加予定画像の各タイルに「↕ 並べ替え」表示を追加し、操作できることを視覚的に示します。
+- 既存のドラッグ＆ドロップ処理、スマートフォン向けポインタ操作、保存処理、Supabase設定は変更していません。
+- `index.html` のCSS・JavaScript等のキャッシュ識別子を `?v=36` に更新しました。
+- Supabase側の追加SQLは不要です。

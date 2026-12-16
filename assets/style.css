@@ -301,3 +301,12 @@ body{font-size:16px}
 #existing-works .pending-work-tile .pending-remove{position:absolute;right:6px;bottom:6px;z-index:3;background:#fff;border-color:#c9003f;color:#c9003f;padding:5px 8px;font-size:9px}
 #existing-works .pending-work-tile .pending-file-name{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#444}
 #existing-works .work-tile[draggable="true"]{cursor:grab;touch-action:none}
+
+
+/* v36: make image reordering discoverable */
+.sort-instruction{display:flex;align-items:center;gap:8px;margin:12px 0 14px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--pink);background:#fff;font-size:13px;line-height:1.7;color:#222}
+.sort-instruction-icon{display:inline-grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:6px;background:#111;color:#fff;font-size:19px;font-weight:800}
+.work-drag-handle{position:absolute;top:7px;left:7px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:4px;background:rgba(17,17,17,.82);color:#fff;font-size:11px;font-weight:700;line-height:1.2;pointer-events:none}
+.work-tile[draggable="true"]{cursor:grab}
+.work-tile[draggable="true"]:active{cursor:grabbing}
+@media(max-width:600px){.sort-instruction{align-items:flex-start;font-size:12px;padding:10px}.work-drag-handle{font-size:10px;padding:4px 6px}}
