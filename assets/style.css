@@ -310,3 +310,12 @@ body{font-size:16px}
 .work-tile[draggable="true"]{cursor:grab}
 .work-tile[draggable="true"]:active{cursor:grabbing}
 @media(max-width:600px){.sort-instruction{align-items:flex-start;font-size:12px;padding:10px}.work-drag-handle{font-size:10px;padding:4px 6px}}
+
+/* v40: make password recovery easy to find on the login page */
+.forgot-entry{padding:18px 20px;margin-bottom:24px;background:#fafafa;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:6px}
+.forgot-entry strong{display:block;font-size:15px;margin-bottom:4px}
+.forgot-entry p{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.7}
+.forgot-entry>.button{min-height:42px}
+.forgot-form{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.forgot-form .form-field{margin-bottom:12px}
+@media(max-width:600px){.forgot-entry{padding:15px}.forgot-entry>.button{width:100%}.forgot-form>.button{width:100%}}

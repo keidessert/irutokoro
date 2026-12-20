@@ -102,7 +102,7 @@ Edge FunctionにはSupabase側の `SUPABASE_URL`、`SUPABASE_ANON_KEY`、`SUPABA
 - ログイン画面に「パスワードを忘れた方はこちら」を追加しました。登録メールアドレスへSupabase Authの再設定メールを送信します。
 - メール内リンクから `?page=password-reset` に戻り、新しいパスワードを設定できます。
 - Supabase Dashboard → Authentication → URL Configuration の Redirect URLs に、次のURLを許可してください。
-  `https://keidessert.github.io/irutokoro/?page=password-reset`
+  `https://irutokoro.logotopia.net/?page=password-reset`
 - メール送信にはSupabase Authのメール配信設定が必要です。送信制限やSMTP設定はSupabaseプロジェクト側の設定に従います。
 
 
