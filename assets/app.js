@@ -251,10 +251,15 @@ async function passwordResetPage(){
   if(page==='rights-policy')return rightsPolicyPage();
   if(page==='terms')return termsPage();
   if(!db){shell(`<main class="wrap section"><div class="empty">Supabaseに接続できません。接続設定を確認してください。</div></main>`);return;}
-  // Supabaseがメール認証リンクのトークンを処理する時間を確保し、認証直後はマイページへ案内する。
-  const authCallback = location.hash.includes('access_token=') || location.search.includes('code=') || location.hash.includes('error=');
+  // パスワード再設定リンクは通常ログイン・新規登録の認証コールバックと分けて処理する。
+  // Supabaseのメールテンプレートや認証方式によって page パラメータが欠落しても、
+  // callback URL の type=recovery を検出して再設定画面を優先する。
+  const hashParams = new URLSearchParams(location.hash.replace(/^#/,''));
+  const queryType = params.get('type');
+  const isPasswordRecovery = page==='password-reset' || hashParams.get('type')==='recovery' || queryType==='recovery';
+  const authCallback = location.hash.includes('access_token=') || location.search.includes('code=') || location.hash.includes('error=') || location.search.includes('error=');
   const session = await getSession();
-  if(page==='password-reset'){return passwordResetPage();}
+  if(isPasswordRecovery){return passwordResetPage();}
   if(authCallback){
     if(session){location.replace(url('dashboard'));return;}
     const hashParams = new URLSearchParams(location.hash.replace(/^#/,''));
