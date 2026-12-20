@@ -319,3 +319,6 @@ body{font-size:16px}
 .forgot-form{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .forgot-form .form-field{margin-bottom:12px}
 @media(max-width:600px){.forgot-entry{padding:15px}.forgot-entry>.button{width:100%}.forgot-form>.button{width:100%}}
+
+/* Password recovery: make the email-link destination unmistakably the password form. */
+.password-reset-page{max-width:760px}.password-reset-card{max-width:620px;margin:0 auto}.password-reset-note{padding:16px 18px;margin:0 0 22px;background:#fafafa;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:6px}.password-reset-note strong{display:block;margin-bottom:5px}.password-reset-note p,.password-reset-card>p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}.password-reset-card .button{margin-top:8px}
