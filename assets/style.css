@@ -332,7 +332,7 @@ body{font-size:16px}
 .logococo-promo-copy small{font-size:10px;letter-spacing:.14em;font-weight:900;color:var(--pink)}
 .logococo-promo-copy strong{font-size:clamp(18px,2.3vw,28px);line-height:1.55;font-weight:900}
 .logococo-promo-copy .button{margin-top:2px}
-@media(max-width:620px){.logococo-promo-section{padding:0 0 24px}.logococo-promo{grid-template-columns:1fr;gap:14px;padding:12px}.logococo-promo>img{height:auto;aspect-ratio:16/9;object-fit:cover;object-position:85% center}.logococo-promo-copy{padding:4px 6px 10px}.logococo-promo-copy strong{font-size:20px}}
+@media(max-width:620px){.logococo-promo-section{padding:0 0 24px}.logococo-promo{grid-template-columns:1fr;gap:14px;padding:12px}.logococo-promo>img{height:auto;aspect-ratio:auto;object-fit:contain;object-position:center}.logococo-promo-copy{padding:4px 6px 10px}.logococo-promo-copy strong{font-size:20px}}
 
 /* Rakuten affiliate area: centered group with original creative proportions */
 .rakuten-ad-area{width:100%;margin:36px auto 0;padding:24px 16px;box-sizing:border-box;display:flex;justify-content:center;overflow:hidden}
