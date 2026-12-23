@@ -327,7 +327,7 @@ body{font-size:16px}
 /* LOGOCOCO cross-promotion banner: mirrors the banner style used on LOGOCOCO. */
 .logococo-promo-section{padding:0 0 30px}
 .logococo-promo{display:grid;grid-template-columns:minmax(220px,34%) 1fr;align-items:center;gap:clamp(20px,4vw,56px);padding:18px;background:#f7f7f7;color:#111}
-.logococo-promo>img{display:block;width:100%;height:220px;object-fit:cover;object-position:85% center}
+.logococo-promo>img{display:block;width:100%;height:auto;object-fit:contain;object-position:center}
 .logococo-promo-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:12px 20px 12px 0}
 .logococo-promo-copy small{font-size:10px;letter-spacing:.14em;font-weight:900;color:var(--pink)}
 .logococo-promo-copy strong{font-size:clamp(18px,2.3vw,28px);line-height:1.55;font-weight:900}
