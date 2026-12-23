@@ -4,8 +4,6 @@ const SUPABASE_URL = CONFIG.supabaseUrl || '';
 const SUPABASE_ANON_KEY = CONFIG.supabaseAnonKey || '';
 const BUCKET = 'designer-assets';
 const SITE_URL = 'https://irutokoro.logotopia.net/';
-const LOGOCOCO_URL = 'https://logococo.logotopia.net/';
-const LOGOTOPIA_URL = 'https://logotopia.net/';
 const ADMIN_EMAIL = 'dolphin15ks@gmail.com';
 const CONSENT_VERSION = '2026-12-08-v1';
 const db = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
@@ -22,14 +20,14 @@ const demo = [
 function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function url(pageName,extra=''){return `?page=${pageName}${extra}`;}
 function header(user=null){return `<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="デザイナーのいるところ"></a><nav class="nav-links"><a href="index.html#works">ロゴ作品を見る</a><a href="index.html#works">デザイナーを探す</a><a href="index.html#about">デザイナーのいるところとは</a><a class="faq-link" href="${url('faq')}">よくある質問</a>${user?`${user.email?.toLowerCase()===ADMIN_EMAIL?`<a class="button small" href="${url('admin')}">管理</a>`:''}<a class="button small" href="${url('dashboard')}">マイページ</a>`:`<a class="button small auth-login" href="${url('login')}">ログイン</a><a class="button primary small auth-register" href="${url('register')}">新規登録</a>`}</nav></div></header>`;}
-function footer(){return `<footer class="site-footer"><div class="wrap footer-inner"><strong>デザイナーのいるところ</strong><span><a href="${LOGOCOCO_URL}" target="_blank" rel="noopener">ロゴココ</a>　｜　<a href="${LOGOTOPIA_URL}" target="_blank" rel="noopener">LOGOTOPIA</a>　｜　<a href="${url('faq')}">よくある質問</a>　｜　<a href="${url('report')}">権利侵害等の申告</a>　｜　<a href="${url('rights-policy')}">権利侵害等への対応方針</a>　｜　<a href="${url('terms')}">利用規約</a>　｜　Logo Designer Hub　© 2026</span></div></footer>`;}
+function footer(){return `<footer class="site-footer"><div class="wrap footer-inner"><strong>デザイナーのいるところ</strong><span><a href="${url('faq')}">よくある質問</a>　｜　<a href="${url('report')}">権利侵害等の申告</a>　｜　<a href="${url('rights-policy')}">権利侵害等への対応方針</a>　｜　<a href="${url('terms')}">利用規約</a>　｜　Logo Designer Hub　© 2026</span></div></footer>`;}
 const AMAZON_LISTS = {
   tools: {title:'デザイナーの仕事道具・PC周辺機器', description:'ロゴデザインやデザイン制作の仕事に役立つPC周辺機器や、作業環境を快適にするアイテムを集めました。', url:'https://amzn.to/4CBB2NU'},
   daily: {title:'デザイナーも生活があるから便利アイテム', description:'毎日の仕事や暮らしを快適にする、掃除用品や身だしなみ・ケア用品を集めました。デスク周りを清潔に保つアイテムから、仕事や日常で手軽に使える消耗品まで、あると便利なものを紹介します。', url:'https://amzn.to/4tQl52r'},
   books: {title:'デザインの引き出しを増やすおすすめ本', description:'ロゴデザイン、配色、フォント、レイアウト、ブランディングなど、デザインの知識や発想を広げるための書籍を集めました。初心者の学習から、現役デザイナーのスキルアップやアイデア探しまで役立つ本を紹介します。', url:'https://amzn.to/3VtVHmw'}
 };
 function amazonCard(kind, compact=false){const a=AMAZON_LISTS[kind];return `<section class="amazon-pick${compact?' compact':''}" aria-label="${esc(a.title)}"><div class="amazon-pick-copy"><div class="eyebrow">KEI'S SELECT</div><h2>${esc(a.title)}</h2><p>${esc(a.description)}</p><small>Amazonアソシエイトとして、適格販売により収入を得ています。</small></div><a class="button amazon-pick-link" href="${a.url}" target="_blank" rel="sponsored noopener">アイテムを見る <span aria-hidden="true">↗</span></a></section>`;}
-function shell(content,user=null){app.innerHTML=header(user)+content+footer();}
+function rakutenAd(){return '<section class="rakuten-ad-area" aria-label="おすすめ商品"><div class="rakuten-ad-grid"><iframe title="楽天おすすめ商品 1" loading="lazy" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{width:468px;height:160px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;script type=&quot;text/javascript&quot;&gt;rakuten_design=&quot;slide&quot;;rakuten_affiliateId=&quot;5b56efd5.ecea4af6.5b56efd6.f1cb6fb2&quot;;rakuten_items=&quot;ctsmatch&quot;;rakuten_genreId=&quot;0&quot;;rakuten_size=&quot;468x160&quot;;rakuten_target=&quot;_blank&quot;;rakuten_theme=&quot;gray&quot;;rakuten_border=&quot;off&quot;;rakuten_auto_mode=&quot;on&quot;;rakuten_genre_title=&quot;off&quot;;rakuten_recommend=&quot;on&quot;;rakuten_ts=&quot;1797986469475&quot;;&lt;/script&gt;&lt;script type=&quot;text/javascript&quot; src=&quot;https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe><a class="rakuten-mobile-banner" href="https://hb.afl.rakuten.co.jp/hsc/5b57473b.99fe313b.5b573cb2.1991c993/?link_type=pict&rafst=rmn&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOjEsImJhbiI6MjM3Nzg5NiwiYW1wIjpmYWxzZX0%3D" target="_blank" rel="nofollow sponsored noopener"><img src="https://hbb.afl.rakuten.co.jp/hsb/5b57473b.99fe313b.5b573cb2.1991c993/?me_id=2101065&me_adv_id=2377896&t=pict" alt="楽天モバイル" loading="lazy"></a><a class="rakuten-life-banner" href="https://hb.afl.rakuten.co.jp/hsc/5b574f3c.770c67fb.5b573cb2.1991c993/?link_type=pict&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOiI1OCIsImJhbiI6MzIzMDk1MSwiYW1wIjpmYWxzZX0%3D" target="_blank" rel="nofollow sponsored noopener"><img src="https://hbb.afl.rakuten.co.jp/hsb/5b574f3c.770c67fb.5b573cb2.1991c993/?me_id=1&me_adv_id=3230951&t=pict" alt="楽天市場 生活用品" loading="lazy"></a></div></section>';}function shell(content,user=null){app.innerHTML=header(user)+content+rakutenAd()+footer();}
 function faqPage(){
 const groups=[
 {title:'デザイナーのいるところについて',items:[
@@ -60,17 +58,17 @@ async function getPublicDesigners(){if(!db)return demo;const {data,error}=await 
 function publicUrl(path){return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;}
 // PICK UP対象者はプロフィールURLで指定。URLのidを使って順番どおりに表示します。
 const PICKUP_PC_URLS = [
-  'https://irutokoro.logotopia.net/?page=profile&id=f136c493-d931-4216-8b87-11d4e112f015',
-  'https://irutokoro.logotopia.net/?page=profile&id=f78f70a4-bdf3-42a7-b190-a9fe0583de5e',
-  'https://irutokoro.logotopia.net/?page=profile&id=0acad2e9-739f-4d32-b2d0-720f50e4eacd',
-  'https://irutokoro.logotopia.net/?page=profile&id=fc7bbaf1-8f8e-4925-81b9-ac6a6ae91f54',
-  'https://irutokoro.logotopia.net/?page=profile&id=f77acf8e-0d57-4cee-850d-878d093e451b'
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=f136c493-d931-4216-8b87-11d4e112f015',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=f78f70a4-bdf3-42a7-b190-a9fe0583de5e',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=0acad2e9-739f-4d32-b2d0-720f50e4eacd',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=fc7bbaf1-8f8e-4925-81b9-ac6a6ae91f54',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=f77acf8e-0d57-4cee-850d-878d093e451b'
 ];
 const PICKUP_MOBILE_URLS = [
-  'https://irutokoro.logotopia.net/?page=profile&id=f136c493-d931-4216-8b87-11d4e112f015',
-  'https://irutokoro.logotopia.net/?page=profile&id=f78f70a4-bdf3-42a7-b190-a9fe0583de5e',
-  'https://irutokoro.logotopia.net/?page=profile&id=0acad2e9-739f-4d32-b2d0-720f50e4eacd',
-  'https://irutokoro.logotopia.net/?page=profile&id=fc7bbaf1-8f8e-4925-81b9-ac6a6ae91f54'
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=f136c493-d931-4216-8b87-11d4e112f015',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=f78f70a4-bdf3-42a7-b190-a9fe0583de5e',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=0acad2e9-739f-4d32-b2d0-720f50e4eacd',
+  'https://keidessert.github.io/irutokoro/index.html?page=profile&id=fc7bbaf1-8f8e-4925-81b9-ac6a6ae91f54'
 ];
 function pickupMarkup(urls, designers){
   const byId=new Map(designers.map(d=>[String(d.id),d]));
@@ -88,7 +86,7 @@ const cardsWithPick=designers.length?[...designers.slice(0,4).map(logoCard),amaz
 shell(`<main>
 <section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">LOGO DESIGNER HUB</div><h1>あ、見つけた！<br>あなただけの<br><span class="accent">ロゴデザイナー</span></h1><p class="lead">あなたの想いにぴったりなロゴをつくるデザイナーと出会える。</p><div class="hero-for-clients"><strong>好きなデザインから、デザイナーを選ぼう。</strong><p>気になるロゴや好きなテイストを見つけたら、そのデザインをつくったデザイナーのプロフィールをチェックしてみてください。「この人にお願いしたい」と思えるデザイナーに出会えたら、ぜひ気軽に連絡してみましょう。</p></div><div class="hero-actions"><a class="button primary hero-cta" href="#works"><span class="cta-icon">⌕</span>ロゴ作品から探す <b>›</b></a><a class="button hero-secondary" href="#works">デザイナーを探す <b>›</b></a></div></div><div class="hero-visual"><img src="assets/hero-visual.jpg" alt="ロゴデザインのイメージ" /></div></div></section>
 <section class="wrap section featured-section"><div class="section-head"><div><div class="eyebrow">PICK UP</div><h2>ロゴから、出会う。</h2></div><a class="more" href="#works">作品をもっと見る　›</a></div><div class="featured-strip featured-strip-desktop">${featuredPC}</div><div class="featured-strip featured-strip-mobile">${featuredMobile}</div></section>
-<section class="wrap logococo-promo-section" aria-label="ロゴココのご案内"><a class="logococo-promo" href="${LOGOCOCO_URL}" target="_blank" rel="noopener"><img src="assets/logococo-banner.jpg?v=44" alt="LOGOTOPIA LOGOCOCO。ロゴとの出会いをもっと自由に。"><span class="logococo-promo-copy"><small>LOGOTOPIA LOGO MARKETPLACE</small><strong>一点もののロゴを探すなら、<br>「ロゴココ」へ。</strong><span class="button primary">ロゴを探す ↗</span></span></a></section>
+<section class="wrap logococo-promo-section" aria-label="ロゴココのご案内"><a class="logococo-promo" href="https://logotopia.net/" target="_blank" rel="noopener"><img src="assets/logococo-banner.jpg?v=43" alt="LOGOTOPIA LOGOCOCO。ロゴとの出会いをもっと自由に。"><span class="logococo-promo-copy"><small>LOGOTOPIA LOGO MARKETPLACE</small><strong>一点もののロゴを探すなら、<br>「ロゴココ」へ。</strong><span class="button primary">ロゴを探す ↗</span></span></a></section>
 <section class="wrap section" id="works"><div class="section-head"><div><div class="eyebrow">LOGO PORTFOLIO</div><h2>ロゴデザイナーの作品を探す</h2></div></div><div class="filters" id="filters"><button class="filter active" data-style="">すべて</button>${styles.map(s=>`<button class="filter" data-style="${s}">${s}</button>`).join('')}</div><div class="search-row"><input id="search" type="search" placeholder="デザイナー名・得意なスタイルで検索" aria-label="デザイナー検索"><button class="button primary small" id="search-button" type="button">検索</button></div><div class="designer-grid" id="designer-grid">${cardsWithPick}</div></section>
 <section class="wrap section about-section" id="about"><div><div class="eyebrow">ABOUT IRUTOKORO</div><h2>デザイナーのいるところ</h2><p class="lead">気になるロゴから、そのデザインを手がけたデザイナーへ。<br>依頼者が自分に合ったロゴデザイナーを見つけるためのポートフォリオサービスです。</p><div class="designer-notes"><h3>デザイナーの方へ</h3><ul><li><strong>ロゴデザインに特化したサービスです。</strong><span>ロゴデザインを中心に掲載してください。</span></li><li><strong>掲載作品は自分が制作したものに限ります。</strong><span>他人の作品や無断転載した画像は掲載できません。</span></li><li><strong>プロフィールと連絡先は最新の状態にしてください。</strong><span>依頼希望者から連絡が届く可能性があります。</span></li><li><strong>契約・支払いについて</strong><span>このサイトは依頼者がデザイナーを見つける場であり、契約や支払いを仲介するサービスではありません。</span></li></ul></div>${amazonCard('books',true)}</div></section>
 <section class="wrap section designer-cta"><div class="cta-copy"><div class="eyebrow">FOR DESIGNERS</div><h2>${user?'プロフィールを整えて、作品を公開しましょう。':'あなたのロゴを、必要としている人へ。'}</h2><p>${user?'マイページからプロフィールやロゴ作品を編集できます。':'作品を登録して、あなたを見つけてもらいましょう。'}</p></div><a class="button primary" href="${user?url('dashboard'):url('register')}">${user?'マイページを開く':'デザイナーとして登録する'}　→</a></section>
