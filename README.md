@@ -173,3 +173,15 @@ GitHub Pagesへv35をアップロードする前後に、SupabaseのSQL Editor�
 - 申告内容はSupabaseの `rights_reports` テーブルに保存されます。公開ユーザーにはINSERTのみを許可し、閲覧・更新・削除権限は付与しません。運営者はSupabase DashboardのTable Editorから確認してください。
 - 公開前にSupabase SQL Editorで `supabase-rights-reports.sql` を一度実行してください。SQL実行前はフォーム送信が失敗します。
 - 申告が届いたことだけを理由に自動削除する仕様ではありません。運営者が内容を確認し、個別に判断してください。
+
+
+## v43
+- PICK UPセクションとデザイナー検索の間に、LOGOCOCOへの誘導バナーを追加。
+- LOGOCOCO側の「いるところ」バナーと同じ、画像＋コピー＋CTAの横並び構成を採用。スマートフォンでは縦積みに切り替え。
+
+## v44: LOGOCOCO導線・楽天アフィリエイト
+- 全ページ共通フッターに「ロゴココ」「LOGOTOPIA」へのリンクを追加。
+- トップページのロゴココバナーの遷移先を `https://logococo.logotopia.net/` に修正。
+- PICK UPプロフィールリンクを `https://irutokoro.logotopia.net/` に統一。
+- 楽天モーションウィジェットをアプリ共通領域の外側・ページ最下部に設置。SPAの各画面で共通表示。
+- CSS/JSキャッシュバージョンを44に更新。

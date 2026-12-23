@@ -322,3 +322,18 @@ body{font-size:16px}
 
 /* Password recovery: make the email-link destination unmistakably the password form. */
 .password-reset-page{max-width:760px}.password-reset-card{max-width:620px;margin:0 auto}.password-reset-note{padding:16px 18px;margin:0 0 22px;background:#fafafa;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:6px}.password-reset-note strong{display:block;margin-bottom:5px}.password-reset-note p,.password-reset-card>p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}.password-reset-card .button{margin-top:8px}
+
+
+/* LOGOCOCO cross-promotion banner: mirrors the banner style used on LOGOCOCO. */
+.logococo-promo-section{padding:0 0 30px}
+.logococo-promo{display:grid;grid-template-columns:minmax(220px,34%) 1fr;align-items:center;gap:clamp(20px,4vw,56px);padding:18px;background:#f7f7f7;color:#111}
+.logococo-promo>img{display:block;width:100%;height:220px;object-fit:cover;object-position:85% center}
+.logococo-promo-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:12px 20px 12px 0}
+.logococo-promo-copy small{font-size:10px;letter-spacing:.14em;font-weight:900;color:var(--pink)}
+.logococo-promo-copy strong{font-size:clamp(18px,2.3vw,28px);line-height:1.55;font-weight:900}
+.logococo-promo-copy .button{margin-top:2px}
+@media(max-width:620px){.logococo-promo-section{padding:0 0 24px}.logococo-promo{grid-template-columns:1fr;gap:14px;padding:12px}.logococo-promo>img{height:auto;aspect-ratio:16/9;object-fit:cover;object-position:85% center}.logococo-promo-copy{padding:4px 6px 10px}.logococo-promo-copy strong{font-size:20px}}
+
+/* 楽天アフィリエイト：SPA全ページ共通の最下部 */
+.rakuten-affiliate-wrap{width:min(468px,calc(100% - 32px));min-height:160px;margin:24px auto 30px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+.rakuten-affiliate-wrap iframe{max-width:100%;}
