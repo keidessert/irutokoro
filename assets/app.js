@@ -142,6 +142,7 @@ async function profile(session=null){
   <section class="profile-portfolio">
    <div class="section-head"><div><div class="eyebrow">LOGO PORTFOLIO</div><h2>${esc(d.designer_name)}のロゴ作品</h2></div><span class="muted">${works.length}点</span></div>
    ${works.length?`<div class="profile-work-gallery">${works.map((w,i)=>`<figure class="profile-work"><img src="${esc(w.url)}" alt="${esc(d.designer_name)}のロゴ作品 ${i+1}" loading="lazy"></figure>`).join('')}</div>`:`<div class="empty">ロゴ作品はまだ登録されていません。</div>`}
+   <div class="profile-logococo-link"><a class="button primary" href="https://logococo.logotopia.net/?page=designer&id=${encodeURIComponent(d.id)}" target="_blank" rel="noopener">ロゴココの出品を見る <span aria-hidden="true">↗</span></a></div>
   </section>
   ${amazonCard('daily')}
  </main>`,session?.user||null);

@@ -347,3 +347,9 @@ body{font-size:16px}
   .rakuten-mobile-banner,.rakuten-life-banner{width:300px;max-width:100%;height:auto;min-height:0}
   .rakuten-mobile-banner img,.rakuten-life-banner img{width:300px;max-width:100%;height:auto;max-height:none;object-fit:contain}
 }
+
+
+/* v63: direct path from a designer profile to their LOGOCOCO collection. */
+.profile-logococo-link{display:flex;justify-content:flex-end;margin-top:24px}
+.profile-logococo-link .button{min-height:46px;padding:13px 24px}
+@media(max-width:700px){.profile-logococo-link{display:block;margin-top:20px}.profile-logococo-link .button{width:100%}}
