@@ -134,7 +134,7 @@ async function profile(session=null){
     ${(d.specialties||[]).length?`<div class="tag-row">${d.specialties.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>`:''}
     ${d.bio?`<p class="profile-bio">${esc(d.bio)}</p>`:''}
     ${demographic?`<p class="profile-demographic">${demographic}</p>`:''}
-    ${contactValue?`<div class="profile-contact"><a class="button primary" href="${contact}" ${contactIsEmail?'':'target="_blank" rel="noopener"'}>このデザイナーに連絡する <span aria-hidden="true">→</span></a></div>`:''}
+    <div class="profile-contact profile-action-links">${contactValue?`<a class="button primary" href="${contact}" ${contactIsEmail?'':'target="_blank" rel="noopener"'}>このデザイナーに連絡する <span aria-hidden="true">→</span></a>`:''}<a class="button" href="https://logococo.logotopia.net/?page=designer&id=${encodeURIComponent(d.id)}" target="_blank" rel="noopener">ロゴココの出品を見る <span aria-hidden="true">↗</span></a></div>
     ${social?`<div class="profile-socials">${social}</div>`:''}
     ${session?.user?.id===d.id?`<div class="profile-contact profile-owner-actions"><a class="button primary" href="${url('profile-edit')}">プロフィールを修正する</a><button class="button" type="button" id="profile-logout">ログアウト</button><p class="hint">公開状態：${d.is_public?'公開中':'未公開'}</p></div>`:''}
    </div>
@@ -142,7 +142,6 @@ async function profile(session=null){
   <section class="profile-portfolio">
    <div class="section-head"><div><div class="eyebrow">LOGO PORTFOLIO</div><h2>${esc(d.designer_name)}のロゴ作品</h2></div><span class="muted">${works.length}点</span></div>
    ${works.length?`<div class="profile-work-gallery">${works.map((w,i)=>`<figure class="profile-work"><img src="${esc(w.url)}" alt="${esc(d.designer_name)}のロゴ作品 ${i+1}" loading="lazy"></figure>`).join('')}</div>`:`<div class="empty">ロゴ作品はまだ登録されていません。</div>`}
-   <div class="profile-logococo-link"><a class="button primary" href="https://logococo.logotopia.net/?page=designer&id=${encodeURIComponent(d.id)}" target="_blank" rel="noopener">ロゴココの出品を見る <span aria-hidden="true">↗</span></a></div>
   </section>
   ${amazonCard('daily')}
  </main>`,session?.user||null);
