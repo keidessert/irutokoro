@@ -36,11 +36,11 @@ function fitRakutenWidget(){const frame=document.querySelector('.rakuten-widget-
 function shell(content,user=null){app.innerHTML=header(user)+content+rakutenAd()+footer();fitRakutenWidget();}
 function faqPage(){
 const groups=[
-{title:'デザイナーのいるところについて',items:[
-['「デザイナーのいるところ」はどんなサービスですか？','ロゴデザイナーのポートフォリオを集めたサービスです。気になるロゴ作品から、そのデザインを手がけたデザイナーを探すことができます。'],
+{title:'ロゴデザイナーのいるところについて',items:[
+['「ロゴデザイナーのいるところ」はどんなサービスですか？','ロゴデザイナーのポートフォリオを集めたサービスです。気になるロゴ作品から、そのデザインを手がけたデザイナーを探すことができます。'],
 ['利用するのに会員登録は必要ですか？','デザイナーを探したり、作品やプロフィールを閲覧したりするだけなら、会員登録は必要ありません。'],
 ['掲載されているデザイナーに仕事を依頼できますか？','はい。気になるデザイナーのプロフィールから連絡先を確認し、直接お問い合わせいただけます。'],
-['仕事の契約や支払いも「デザイナーのいるところ」でできますか？','いいえ。「デザイナーのいるところ」はデザイナーを探すためのポートフォリオサービスです。仕事の仲介、契約、支払いなどは行っていません。依頼者とデザイナーの間で直接お話しください。']
+['仕事の契約や支払いも「ロゴデザイナーのいるところ」でできますか？','いいえ。「ロゴデザイナーのいるところ」はデザイナーを探すためのポートフォリオサービスです。仕事の仲介、契約、支払いなどは行っていません。依頼者とデザイナーの間で直接お話しください。']
 ]},
 {title:'デザイナーの方へ',items:[
 ['デザイナーとして掲載するにはどうすればいいですか？','新規登録後、プロフィールページからプロフィールとロゴ作品を登録してください。必要な情報とロゴ作品を登録すると、プロフィールを公開できます。'],
@@ -52,11 +52,11 @@ const groups=[
 ]},
 {title:'掲載・作品について',items:[
 ['どんなデザイナーが登録できますか？','ロゴデザインを手がけているデザイナーの方にご利用いただけます。経験年数や活動形態を問わず、ご自身のロゴ作品を掲載してください。'],
-['掲載した作品の著作権はどうなりますか？','作品の著作権や利用許諾については、制作者と権利者の間で適切に管理してください。「デザイナーのいるところ」は作品の掲載場所を提供するサービスであり、著作権を取得するものではありません。']
+['掲載した作品の著作権はどうなりますか？','作品の著作権や利用許諾については、制作者と権利者の間で適切に管理してください。「ロゴデザイナーのいるところ」は作品の掲載場所を提供するサービスであり、著作権を取得するものではありません。']
 ]}
 ];
 const content=groups.map((g,i)=>`<section class="faq-group"><h2>${g.title}</h2><div class="faq-list">${g.items.map(([q,a])=>`<details class="faq-item"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`).join('');
-shell(`<main class="wrap section faq-page"><div class="page-title"><div class="eyebrow">FAQ</div><h1>デザイナーのいるところ FAQ・ご利用案内</h1><p>サービスの利用方法や、デザイナーの掲載についてお答えします。</p></div>${content}<p class="faq-back"><a class="button" href="index.html">トップページへ戻る</a></p></main>`);
+shell(`<main class="wrap section faq-page"><div class="page-title"><div class="eyebrow">FAQ</div><h1>ロゴデザイナーのいるところ FAQ・ご利用案内</h1><p>サービスの利用方法や、デザイナーの掲載についてお答えします。</p></div>${content}<p class="faq-back"><a class="button" href="index.html">トップページへ戻る</a></p></main>`);
 }
 function logoCard(d){const img=d.logos?.[0]?.thumb_url||d.avatar_thumb_url||d.logos?.[0]?.url||d.avatar_url;return `<a class="designer-card" href="${url('profile',`&id=${encodeURIComponent(d.id)}`)}"><div class="card-work">${img?`<img src="${esc(img)}" alt="${esc(d.designer_name)}のロゴ作品" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(d.logos?.[0]?.url||d.avatar_url||'')}';">`:`<div class="placeholder">LOGO</div>`}</div><div class="card-info"><h3>${esc(d.designer_name)}</h3><p>${esc((d.bio||'').slice(0,68))}${(d.bio||'').length>68?'…':''}</p><div class="tag-row">${(d.specialties||[]).slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div></a>`;}
 async function getSession(){if(!db)return null;const {data}=await db.auth.getSession();return data.session;}
